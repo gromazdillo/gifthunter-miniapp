@@ -31,3 +31,30 @@ input,select,.multi-trigger,.segmented button,.actions button{min-height:44px}
  .segmented button{font-size:11px}
  .panel{padding:12px}
 }
+
+/* Neutral default theme + user-selectable accent palette */
+:root{--accent:#64748b;--accent-soft:#273142;--accent-line:#465367}
+:root[data-theme="blue"]{--accent:#4f83d1;--accent-soft:#1e3451;--accent-line:#365a86}
+:root[data-theme="green"]{--accent:#4f9a75;--accent-soft:#1d3a2d;--accent-line:#35684f}
+:root[data-theme="purple"]{--accent:#8b5bc7;--accent-soft:#38264f;--accent-line:#63418d}
+:root[data-theme="orange"]{--accent:#c47b42;--accent-soft:#49301e;--accent-line:#80502d}
+.logo{background:#202a38;border:1px solid #3b485a;border-radius:14px;width:44px;height:44px;padding:4px}
+.logo svg{width:100%;height:100%}
+.brand{gap:11px}
+.theme-picker{position:relative;margin-left:5px}
+.theme-button{width:34px;height:34px;border-radius:10px;background:transparent;border:1px solid var(--line);display:grid;place-items:center;color:#aeb9ca;padding:7px}
+.theme-button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.theme-button:hover{border-color:var(--accent)}
+.theme-menu{display:none;position:absolute;z-index:30;left:0;top:42px;background:#192231;border:1px solid var(--line);padding:7px;border-radius:12px;gap:6px;box-shadow:0 10px 28px #0008}
+.theme-menu.open{display:flex}
+.theme-menu button{width:29px;height:29px;background:transparent;border:1px solid transparent;border-radius:8px;padding:5px}
+.theme-menu button.active{border-color:#d7deea}
+.theme-menu i{display:block;width:17px;height:17px;border-radius:50%;background:var(--swatch);border:1px solid #ffffff55}
+.preview{background:radial-gradient(circle at 50% 40%,#273447,#182130 62%,#121925);border:1px solid #344155}
+.preview-meta small{color:#aebbd0}
+#previewFallback{font-size:90px;filter:none;opacity:.65}
+.segmented button.selected,.primary{background:var(--accent);color:white}
+input:focus,select:focus{border-color:var(--accent)}
+.option input,.check input{accent-color:var(--accent)}
+.status,.pill{color:#c0cad8;background:var(--accent-soft);border-color:var(--accent-line)}
+@media(max-width:760px){.brand{gap:8px}.theme-picker{margin-left:0}.theme-menu{left:auto;right:0}}
