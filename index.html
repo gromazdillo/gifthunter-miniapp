@@ -1,13 +1,30 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#111522"><title>Gift Hunter</title><link rel="stylesheet" href="style.css"><script src="https://telegram.org/js/telegram-web-app.js"></script></head><body><div class="app">
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111522"><title>Gift Hunter</title>
+<link rel="stylesheet" href="style.css"><script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body><div class="app">
 <header><div class="brand"><span class="logo">✦</span><div><b>Gift Hunter</b><small>COLLECTIBLE MONITOR</small></div></div><span class="status">● MINI APP</span></header>
-<nav><button class="tab active">⌕ Поиск</button><button class="tab" data-tab="gifts">🎁 Подарки</button><button class="tab" data-tab="stats">↗ Статистика</button><button class="tab" data-tab="transfers">⇄ Трансферы</button></nav>
-<main><section class="hero"><div class="preview"><div class="orb">🎁</div><span>GIFT HUNTER</span><small>Поиск коллекционных подарков</small></div><div class="panel"><div class="panel-head"><div><h1>Поиск подарков</h1><p>Настрой параметры объявления</p></div><span class="pill">FILTERS</span></div>
-<label>Подарок</label><select id="gift"><option value="*">Все подарки</option><option>Cryo Pepe</option><option>Plush Pepe</option><option>Love Candle</option><option>Signet Ring</option><option>Другой / указать ниже</option></select><input id="giftCustom" class="hidden" placeholder="Название подарка">
-<div class="two"><div><label>Модель</label><input id="model" placeholder="Любая модель"></div><div><label>Фон</label><input id="background" placeholder="Любой фон"></div></div><label>Узор / символ</label><input id="symbol" placeholder="Любой узор или символ">
+
+<main><section class="hero">
+<div class="preview" id="giftPreview"><div class="preview-art"><span id="previewFallback">🎁</span><img id="previewImage" alt="Изображение выбранного подарка"></div><div class="preview-meta"><b id="previewName">Все подарки</b><small id="previewHint">Выбери подарок, чтобы увидеть его изображение</small></div></div>
+<div class="panel">
+<div class="panel-head"><div><h1>Поиск подарков</h1><p>Каталог и параметры NFT</p></div><span class="pill" id="catalogStatus">Загрузка каталога…</span></div>
+<label for="gift">Подарок</label><select id="gift"><option value="*">Все подарки</option></select>
+<div class="attribute-grid">
+<div><label>Модели</label><div class="multi" id="modelsBox"><button type="button" class="multi-trigger" data-target="modelsList">Все модели <span>▾</span></button><div class="multi-list" id="modelsList"><div class="empty">Сначала выбери подарок</div></div></div></div>
+<div><label>Фоны</label><div class="multi" id="backdropsBox"><button type="button" class="multi-trigger" data-target="backdropsList">Все фоны <span>▾</span></button><div class="multi-list" id="backdropsList"><div class="empty">Сначала выбери подарок</div></div></div></div>
+</div>
+<label>Узоры / символы</label><div class="multi" id="symbolsBox"><button type="button" class="multi-trigger" data-target="symbolsList">Все узоры <span>▾</span></button><div class="multi-list" id="symbolsList"><div class="empty">Сначала выбери подарок</div></div></div>
 <label>Валюта поиска</label><div class="segmented" id="currency"><button class="selected" data-value="both">Все валюты</button><button data-value="gram">GRAM</button><button data-value="stars">Stars ⭐</button></div>
 <div class="price-block" id="gramBlock"><div class="price-title"><b>GRAM</b><span>до 100 000</span></div><div class="two"><div><label>От</label><input id="gramMin" type="number" min="0" value="0"></div><div><label>До</label><input id="gramMax" type="number" min="0" max="100000" value="100000"></div></div></div>
 <div class="price-block" id="starsBlock"><div class="price-title"><b>Telegram Stars ⭐</b><span>отдельный диапазон</span></div><div class="two"><div><label>От</label><input id="starsMin" type="number" min="0" placeholder="Без минимума"></div><div><label>До</label><input id="starsMax" type="number" min="0" placeholder="Без максимума"></div></div></div>
-<label>Площадки</label><select id="sources"><option value="all">Все подключённые площадки</option><option value="telegram">Telegram Resale</option><option value="mrkt">MRKT (после интеграции)</option></select>
+<label for="sources">Площадки</label><select id="sources"><option value="all">Все подключённые площадки</option><option value="telegram">Telegram Resale</option><option value="mrkt">MRKT (после интеграции)</option></select>
 <div class="checks"><label class="check"><input id="notify" type="checkbox" checked> Присылать новые совпадения в чат бота</label><label class="check"><input id="owner" type="checkbox" checked> Показывать username продавца, если доступен</label></div>
-<div class="actions"><button id="reset" class="secondary">Сбросить</button><button id="search" class="primary">⌕ Найти подарки</button></div><p class="footnote">Фильтры GRAM и Stars обрабатываются независимо. Неизвестная валюта не проходит ценовой фильтр.</p><div id="message" class="message" role="status">Интерфейс готов. Подключение поиска будет следующим этапом.</div></div></section></main><footer>GIFT HUNTER <span>•</span> PRIVATE MARKET MONITOR</footer></div><script src="app.js"></script></body></html>
+<div class="actions"><button id="reset" class="secondary">Сбросить</button><button id="search" class="primary">⌕ Найти подарки</button></div>
+<p class="footnote">Каталог GiftChanges API. Модели, фоны и узоры загружаются отдельно для выбранного подарка. Реальный поиск объявлений подключается отдельным этапом.</p>
+<div id="message" class="message" role="status"></div>
+</div></section></main><footer>GIFT HUNTER <span>•</span> PRIVATE MARKET MONITOR</footer></div>
+<script src="app.js"></script></body></html>
