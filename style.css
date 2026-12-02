@@ -70,3 +70,29 @@ input:focus,select:focus{border-color:var(--accent)}
 .option input,.check input{accent-color:var(--accent)}
 .status,.pill{color:#c0cad8;background:var(--accent-soft);border-color:var(--accent-line)}
 @media(max-width:760px){.brand{gap:8px}.theme-picker{margin-left:0}.theme-menu{left:auto;right:0}}
+
+
+/* Compact theme-aware Plush Pepe brand mark */
+.theme-picker{position:relative}
+.logo{
+  width:44px;height:44px;min-width:44px;min-height:44px;
+  padding:4px;border-radius:12px;overflow:hidden;flex:none;
+  display:grid;place-items:center;
+  background:var(--accent-soft);
+  border:1px solid var(--accent-line);
+  box-shadow:inset 0 1px 0 #ffffff18;
+}
+.logo .pepe-mark{width:100%;height:100%;display:block;overflow:visible}
+.logo .pepe-ear{fill:var(--accent);stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round}
+.logo .pepe-face{fill:var(--accent);stroke:#101722;stroke-width:2.2;stroke-linejoin:round}
+.logo .pepe-pupil{fill:#101722}
+.logo .pepe-mouth{fill:none;stroke:#101722;stroke-width:2.2;stroke-linecap:round}
+.logo{transition:background .18s ease,border-color .18s ease}
+.logo .pepe-ear,.logo .pepe-face{transition:fill .18s ease,stroke .18s ease}
+
+/* Keep the gift preview as a neutral card, never as a giant mascot backdrop. */
+.preview{
+  background:linear-gradient(145deg,#202b3b,#151e2c 75%);
+  border:1px solid var(--line);
+}
+.preview-meta small{color:var(--muted)}
