@@ -184,3 +184,50 @@ input:focus,select:focus{border-color:var(--accent)}
   .brand .theme-picker { margin-left: 0; }
   .theme-menu { left: auto; right: 0; }
 }
+
+
+/* Hard-target the actual palette trigger; prevent generic button styles
+   from collapsing it into the narrow blank rectangle seen in the screenshot. */
+.brand .theme-picker #themeButton,
+.brand .theme-picker button#themeButton.theme-button {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 42px !important;
+  width: 42px !important;
+  min-width: 42px !important;
+  max-width: 42px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  padding: 0 !important;
+  margin: 0 0 0 4px !important;
+  border: 1px solid var(--accent-line, #64748b) !important;
+  border-radius: 12px !important;
+  background: var(--accent-soft, #2a303a) !important;
+  color: var(--accent, #cbd5e1) !important;
+  box-shadow: inset 0 1px 0 #ffffff18 !important;
+  cursor: pointer !important;
+  overflow: hidden !important;
+  line-height: 1 !important;
+  font-size: 23px !important;
+}
+.brand .theme-picker #themeButton .palette-glyph {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  line-height: 1 !important;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif !important;
+  font-size: 22px !important;
+}
+.brand .theme-picker #themeButton:hover {
+  border-color: var(--accent, #94a3b8) !important;
+  filter: brightness(1.12);
+}
+.brand .theme-picker #themeButton:focus-visible {
+  outline: 2px solid var(--accent, #94a3b8) !important;
+  outline-offset: 3px !important;
+}
