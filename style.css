@@ -346,3 +346,71 @@ input:focus,select:focus{border-color:var(--accent)}
     padding-top: 8px;
   }
 }
+
+
+/* Desktop-only preview correction:
+   use a strict image row and a separate title row so the title cannot
+   be pushed into or covered by the artwork when the form grows taller. */
+@media (min-width: 761px) {
+  #giftPreview.preview {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) auto !important;
+    align-content: stretch !important;
+    justify-items: stretch !important;
+    align-items: stretch !important;
+    min-height: 600px !important;
+    height: 100% !important;
+    padding: 28px 24px 30px !important;
+    gap: 18px !important;
+    overflow: hidden !important;
+  }
+  #giftPreview .preview-art {
+    grid-row: 1 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: none !important;
+    display: grid !important;
+    place-items: center !important;
+    overflow: hidden !important;
+  }
+  #giftPreview .preview-art img {
+    display: block;
+    width: auto !important;
+    height: auto !important;
+    max-width: min(100%, 360px) !important;
+    max-height: min(100%, 360px) !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    margin: 0 auto !important;
+  }
+  #giftPreview #previewFallback {
+    font-size: 104px !important;
+  }
+  #giftPreview .preview-meta {
+    grid-row: 2 !important;
+    position: relative !important;
+    align-self: end !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+    min-height: 58px !important;
+    flex: none !important;
+    margin: 0 !important;
+    padding: 12px 12px 4px !important;
+    text-align: center !important;
+    background: transparent !important;
+  }
+  #giftPreview .preview-meta b {
+    display: block !important;
+    font-size: 17px !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+  }
+  #giftPreview .preview-meta small {
+    display: block !important;
+    margin-top: 6px !important;
+    line-height: 1.35 !important;
+  }
+}
