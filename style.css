@@ -96,3 +96,31 @@ input:focus,select:focus{border-color:var(--accent)}
   border:1px solid var(--line);
 }
 .preview-meta small{color:var(--muted)}
+
+
+/* Actual monochrome Plush Pepe vector inside the compact brand tile.
+   The SVG uses white vector shapes with transparent tonal details;
+   CSS mask recolors it to the currently selected theme accent. */
+.logo {
+  background: var(--accent-soft, #263449);
+  border: 1px solid var(--accent-line, #46566d);
+  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: none;
+}
+.logo .pepe-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--accent, #aebbd0);
+  -webkit-mask: url("plush_pepe_monochrome.svg") center / contain no-repeat;
+  mask: url("plush_pepe_monochrome.svg") center / contain no-repeat;
+}
+.logo img, .logo .pepe-mark { display: none !important; }
