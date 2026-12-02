@@ -231,3 +231,118 @@ input:focus,select:focus{border-color:var(--accent)}
   outline: 2px solid var(--accent, #94a3b8) !important;
   outline-offset: 3px !important;
 }
+
+
+/* Gift preview layout: keep the artwork fully visible and its title separate. */
+#giftPreview.preview {
+  box-sizing: border-box;
+  justify-content: center;
+  gap: 8px;
+  padding: 22px 18px;
+}
+#giftPreview .preview-art {
+  box-sizing: border-box;
+  width: 100%;
+  height: 370px;
+  min-height: 0;
+  flex: 0 1 370px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+#giftPreview .preview-art img {
+  display: none;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 390px);
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  margin: 0 auto;
+}
+#giftPreview #previewFallback {
+  display: block;
+  line-height: 1;
+}
+#giftPreview .preview-meta {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  width: 100%;
+  text-align: center;
+  padding: 5px 8px 2px;
+  margin: 0;
+  background: transparent;
+}
+#giftPreview .preview-meta b {
+  display: block;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#giftPreview .preview-meta small {
+  display: block;
+  line-height: 1.35;
+  margin-top: 6px;
+}
+
+/* Phone: compact preview card, image above the gift name, no clipping/overlap. */
+@media (max-width: 760px) {
+  #giftPreview.preview {
+    height: 270px !important;
+    min-height: 270px !important;
+    max-height: 270px !important;
+    padding: 12px 14px 14px !important;
+    gap: 4px !important;
+    justify-content: space-between !important;
+    overflow: hidden !important;
+  }
+  #giftPreview .preview-art {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 202px !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+  #giftPreview .preview-art img {
+    max-width: 100% !important;
+    max-height: 190px !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+  #giftPreview #previewFallback {
+    font-size: 64px !important;
+  }
+  #giftPreview .preview-meta {
+    flex: 0 0 auto !important;
+    min-height: 38px;
+    padding: 4px 6px 0 !important;
+    margin: 0 !important;
+  }
+  #giftPreview .preview-meta b {
+    font-size: 14px !important;
+  }
+  #giftPreview .preview-meta small {
+    font-size: 11px !important;
+    margin-top: 4px !important;
+  }
+}
+
+/* Desktop: slightly reduce artwork height to leave a clear gap before its title. */
+@media (min-width: 761px) {
+  #giftPreview.preview {
+    min-height: 560px;
+  }
+  #giftPreview .preview-art {
+    height: 360px;
+    flex-basis: 360px;
+  }
+  #giftPreview .preview-art img {
+    max-height: 350px;
+  }
+  #giftPreview .preview-meta {
+    padding-top: 8px;
+  }
+}
