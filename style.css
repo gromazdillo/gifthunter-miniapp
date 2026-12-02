@@ -32,21 +32,33 @@ input,select,.multi-trigger,.segmented button,.actions button{min-height:44px}
  .panel{padding:12px}
 }
 
-/* Neutral default theme + user-selectable accent palette */
-:root{--accent:#64748b;--accent-soft:#273142;--accent-line:#465367}
-:root[data-theme="blue"]{--accent:#4f83d1;--accent-soft:#1e3451;--accent-line:#365a86}
-:root[data-theme="green"]{--accent:#4f9a75;--accent-soft:#1d3a2d;--accent-line:#35684f}
-:root[data-theme="purple"]{--accent:#8b5bc7;--accent-soft:#38264f;--accent-line:#63418d}
-:root[data-theme="orange"]{--accent:#c47b42;--accent-soft:#49301e;--accent-line:#80502d}
-.logo{background:#202a38;border:1px solid #3b485a;border-radius:14px;width:44px;height:44px;padding:4px}
-.logo svg{width:100%;height:100%}
-.brand{gap:11px}
-.theme-picker{position:relative;margin-left:5px}
-.theme-button{width:34px;height:34px;border-radius:10px;background:transparent;border:1px solid var(--line);display:grid;place-items:center;color:#aeb9ca;padding:7px}
-.theme-button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.theme-button:hover{border-color:var(--accent)}
-.theme-menu{display:none;position:absolute;z-index:30;left:0;top:42px;background:#192231;border:1px solid var(--line);padding:7px;border-radius:12px;gap:6px;box-shadow:0 10px 28px #0008}
-.theme-menu.open{display:flex}
+@media(max-width:760px){.brand{gap:8px}.theme-picker{margin-left:0}.theme-menu{left:auto;right:0}}
+
+/* Expanded 20-color accent palette; graphite is the default. */
+:root{--accent:#64748b;--accent-soft:#2a303a;--accent-line:#444e5e}
+:root[data-theme="slate"]{--accent:#78879b;--accent-soft:#323841;--accent-line:#515b69}
+:root[data-theme="blue"]{--accent:#4f83d1;--accent-soft:#213757;--accent-line:#35598e}
+:root[data-theme="sky"]{--accent:#39a6d8;--accent-soft:#17455a;--accent-line:#267092}
+:root[data-theme="cyan"]{--accent:#28a9a1;--accent-soft:#144643;--accent-line:#23726d}
+:root[data-theme="teal"]{--accent:#238f83;--accent-soft:#143c37;--accent-line:#236159}
+:root[data-theme="green"]{--accent:#4f9a75;--accent-soft:#214031;--accent-line:#35684f}
+:root[data-theme="lime"]{--accent:#83a84a;--accent-soft:#37461f;--accent-line:#597232}
+:root[data-theme="yellow"]{--accent:#c3a43e;--accent-soft:#51441a;--accent-line:#846f2a}
+:root[data-theme="amber"]{--accent:#c58a35;--accent-soft:#523916;--accent-line:#855d24}
+:root[data-theme="orange"]{--accent:#c47b42;--accent-soft:#52331b;--accent-line:#85532c}
+:root[data-theme="coral"]{--accent:#d47761;--accent-soft:#593128;--accent-line:#905041}
+:root[data-theme="red"]{--accent:#c65c63;--accent-soft:#532629;--accent-line:#863e43}
+:root[data-theme="rose"]{--accent:#c66f91;--accent-soft:#532e3c;--accent-line:#864b62}
+:root[data-theme="pink"]{--accent:#d45aa7;--accent-soft:#592546;--accent-line:#903d71}
+:root[data-theme="fuchsia"]{--accent:#b64fb8;--accent-soft:#4c214d;--accent-line:#7b357d}
+:root[data-theme="purple"]{--accent:#8b5bc7;--accent-soft:#3a2653;--accent-line:#5e3d87}
+:root[data-theme="violet"]{--accent:#9176d8;--accent-soft:#3c315a;--accent-line:#625092}
+:root[data-theme="indigo"]{--accent:#626bc7;--accent-soft:#292c53;--accent-line:#424887}
+:root[data-theme="brown"]{--accent:#9a765d;--accent-soft:#403127;--accent-line:#68503f}
+.logo{background:#202a38;border:1px solid #3b485a;border-radius:14px;width:44px;height:44px;padding:3px;overflow:hidden;flex:none}
+.logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:11px}
+.theme-menu{display:none;position:absolute;z-index:30;left:0;top:42px;background:#192231;border:1px solid var(--line);padding:8px;border-radius:12px;gap:6px;box-shadow:0 10px 28px #0008;display:none;grid-template-columns:repeat(5,29px)}
+.theme-menu.open{display:grid}
 .theme-menu button{width:29px;height:29px;background:transparent;border:1px solid transparent;border-radius:8px;padding:5px}
 .theme-menu button.active{border-color:#d7deea}
 .theme-menu i{display:block;width:17px;height:17px;border-radius:50%;background:var(--swatch);border:1px solid #ffffff55}
